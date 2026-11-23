@@ -5,6 +5,7 @@ import { K, mx, my, md } from "./input.js";
 import { sfx } from "./audio.js";
 import { has } from "./bindings.js";
 import { itemCount } from "./items.js";
+import { npcSolid } from "./shops.js";
 import { SV, save } from "./save.js";
 import { blk } from "./rooms.js";
 import { fire } from "./projectiles.js";
@@ -16,7 +17,8 @@ export function mvP(dx, dy) {
     blk(x - r, y - r, 1) ||
     blk(x + r, y - r, 1) ||
     blk(x - r, y + r, 1) ||
-    blk(x + r, y + r, 1);
+    blk(x + r, y + r, 1) ||
+    npcSolid(x, y); // the bound shopkeeper blocks you (fixed size: no corner squeezing)
   if (!q(S.x + dx, S.y)) S.x += dx;
   else if (Math.abs(dx) > 0.1) {
     for (let r = 3; r >= 1; r--)

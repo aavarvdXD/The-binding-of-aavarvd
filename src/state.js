@@ -65,6 +65,11 @@ export const createState = (rs) => ({
   cn: [],
   npc: null,
   hint: null,
+  // The shopkeeper's name is rolled once per run: 1 in 2048 he is called Aavarvd (like the hero), otherwise Isaac.
+  kname: Math.random() < 1 / 2048 ? "Aavarvd" : "Isaac",
+  keeperDead: 0, // 1 = the bound shopkeeper was killed (the "killed him" ending after floor 3 checks this)
+  met: 0, // 1 = you have talked to him already (changes the greeting)
+  sui: null, // open shop UI state (shopui.js); S.mode is "shop" while it is open
   // aimA = stored aim angle (starts facing down); ak = 1 while the keyboard owns the aim, 0 once the mouse moves.
   aimA: Math.PI / 2,
   ak: 1,

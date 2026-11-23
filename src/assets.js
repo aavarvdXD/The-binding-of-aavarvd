@@ -11,6 +11,21 @@ export const A = {
   keeper: "assets/sprites/npc_old_man.png",
   bound: "assets/sprites/npc_old_man_bound.png", // 64x16: the shopkeeper tied up (down, up, left, right)
   skel: "assets/sprites/enemy_skeleton.png",
+  elem: "assets/tiles/ninja_element_tileset.png", // furniture for the shop interior (shopview.js)
+  // shop UI (wood theme + dialog art from the Ninja Adventure pack), drawn by shopui.js
+  uiPanel: "assets/ui/wood_panel.png",
+  uiList: "assets/ui/wood_list_bg.png",
+  uiFocus: "assets/ui/wood_focus.png",
+  uiBtn: "assets/ui/wood_button.png",
+  uiBtnHover: "assets/ui/wood_button_hover.png",
+  uiBtnOff: "assets/ui/wood_button_disabled.png",
+  uiCell: "assets/ui/wood_cell.png",
+  uiDialog: "assets/ui/dialog_box_faceset.png",
+  uiYes: "assets/ui/btn_yes.png",
+  uiNo: "assets/ui/btn_no.png",
+  uiBubble: "assets/ui/dialog_bubbles.png",
+  uiArrow: "assets/ui/arrow_down.png",
+  faceKeeper: "assets/ui/face_old_man.png",
   boss: "assets/sprites/boss_demon_cyclop_idle.png",
   bosshit: "assets/sprites/boss_demon_cyclop_hit.png",
   dun: "assets/tiles/ninja_dungeon_tileset.png",
@@ -53,8 +68,11 @@ export function loadAssets() {
     loaded++;
     if (pb) pb.style.width = (loaded / total) * 100 + "%";
   };
-  return Promise.all(
-    keys.map(
+  // The pack's pixel font, used for all shopkeeper dialogue and shop UI text (ctx.font = '8px NormalFont').
+  const font = new FontFace("NormalFont", "url(assets/fonts/NormalFont.ttf)").load().then((f) => document.fonts.add(f));
+  return Promise.all([
+    font,
+    ...keys.map(
       (k) =>
         new Promise((res, rej) => {
           const i = new Image();
@@ -67,5 +85,5 @@ export function loadAssets() {
           IM[k] = i;
         }),
     ),
-  );
+  ]);
 }

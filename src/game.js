@@ -15,6 +15,7 @@ import { updateProjectiles, updateEnemyShots } from "./projectiles.js";
 import { updateEnemies, reapEnemies } from "./enemies.js";
 import { updateTelegraphs } from "./bosses.js";
 import { updateCoins, updateShop } from "./shops.js";
+import { updateShopUI } from "./shopui.js";
 import { updateEffects } from "./effects.js";
 import { draw } from "./renderer.js";
 export function start() {
@@ -39,7 +40,7 @@ function upd(dt) {
     updateEnemyShots(s, dt);
     updatePickups(s);
     updateCoins(s, dt);
-    updateShop(s);
+    updateShop(s, dt);
     checkRoomClear(s);
   }
   updateEffects(s, dt);
@@ -49,7 +50,8 @@ function loop(t) {
   const dt = Math.min(0.05, (t - last) / 1000 || 0);
   last = t;
   if (S) {
-    if (S.mode != "pick") upd(dt);
+    if (S.mode == "shop") updateShopUI(dt); // the shop UI freezes the game
+    else if (S.mode != "pick") upd(dt);
     draw();
   }
   requestAnimationFrame(loop);

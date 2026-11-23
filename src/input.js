@@ -5,6 +5,7 @@ import { cv } from "./renderer.js";
 import { pickKey, activatePrimary } from "./ui.js";
 import { start } from "./game.js";
 import { interact } from "./shops.js";
+import { shopKey, shopClick } from "./shopui.js";
 export const K = {};
 export let mx = 120,
   my = 88,
@@ -12,6 +13,10 @@ export let mx = 120,
 export function initInput() {
   addEventListener("keydown", (e) => {
     K[e.key.toLowerCase()] = 1;
+    if (S && S.mode == "shop") {
+      shopKey(e); // the shop UI is open: it gets every key
+      return;
+    }
     if (e.key.startsWith("Arrow") || e.key == " ") e.preventDefault();
     if (S && S.mode == "pick") pickKey(e.key);
     if (e.key == "r" && S && (S.mode == "dead" || S.mode == "stairs")) start();
@@ -30,6 +35,9 @@ export function initInput() {
     mousemove(e);
   });
   addEventListener("mouseup", () => (md = 0));
+  cv.addEventListener("click", () => {
+    if (S && S.mode == "shop") shopClick();
+  });
   cv.addEventListener("contextmenu", (e) => e.preventDefault());
   const mousemove = (e) => cv.dispatchEvent(new MouseEvent("mousemove", e));
 }

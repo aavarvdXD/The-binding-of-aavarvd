@@ -9,6 +9,7 @@ import { SV } from "./save.js";
 import { BM, BD } from "./bindings.js";
 import { enter } from "./rooms.js";
 import { rescue } from "./shops.js";
+import { openShop } from "./shopui.js";
 
 initLayout();
 initInput();
@@ -44,6 +45,7 @@ if (new URLSearchParams(location.search).has("debug"))
       S.coins += n;
     },
     rescue: () => rescue(true),
+    talk: () => openShop(), // open the shop UI directly (needs an open shop: BOV.rescue() first)
     revealAll: () => S.rs.forEach((r) => (r.vis = true)),
     goto: (t) => {
       const r = S.rs.find((x) => x.t == t);

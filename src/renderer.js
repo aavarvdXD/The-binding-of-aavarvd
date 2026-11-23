@@ -13,6 +13,7 @@ import {
 } from "./effects.js";
 import { drawHUD } from "./ui.js";
 import { bakeShop, drawShop, drawNpc, drawCoins } from "./shopview.js";
+import { drawShopUI } from "./shopui.js";
 export const cv = $("c"),
   g = cv.getContext("2d");
 export function spr(i, sx, sy, sw, sh, x, y, sc = 1) {
@@ -53,7 +54,7 @@ export function bake(r) {
   if (r.t == "shop") bakeShop(q);
   const gr = q.createRadialGradient(120, 88, 40, 120, 88, 150);
   gr.addColorStop(0, "#0000");
-  gr.addColorStop(1, "#000c");
+  gr.addColorStop(1, r.t == "shop" ? "#0007" : "#000c"); // the shop is cosier: lighter vignette
   q.fillStyle = gr;
   q.fillRect(0, 0, W, H);
 }
@@ -117,7 +118,7 @@ export function draw() {
   for (const p of s.pk)
     spr("heart", 0, 0, 9, 8, p.x, p.y + Math.sin(tt * 5) * 1.5, 1.2);
   drawCoins(g, s, tt);
-  drawShop(g, s, tt);
+  drawShop(g, s);
   const ent = [];
   if (s.npc) ent.push([s.npc.y, () => drawNpc(g, s, s.npc, tt)]);
   s.es.forEach((e) =>
@@ -305,4 +306,5 @@ export function draw() {
   drawBanner(g, s);
   // HUD
   drawHUD(g, s);
+  drawShopUI(g, s); // shop dialogue / menus (shopui.js), drawn above everything
 }

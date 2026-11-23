@@ -54,11 +54,13 @@ export function toast(t) {
 // (second screen) and a SKIP button keeps the current loadout. cho = the 3 offered, pend = the one chosen for replacing.
 let cho = [],
   pend = null,
-  buyCb = null; // shop purchase waiting for the Binding to be equipped (see offerBinding)
+  buyCb = null, // shop purchase waiting for the Binding to be equipped (see offerBinding)
+  buyCancel = null; // ...and what to do if the player cancels instead
 export function pickScr() {
   S.mode = "pick";
   pend = null;
   buyCb = null;
+  buyCancel = null;
 
   const pool = BD.filter(
     (b) =>
@@ -139,9 +141,12 @@ export function skip() {
   if (S.mode != "pick") return;
   pend = null;
   buyCb = null; // a shop purchase is cancelled: nothing is charged
+  const cancel = buyCancel;
+  buyCancel = null;
   ov.style.display = "none";
   S.mode = "play";
   afterPick();
+  if (cancel) cancel(); // a shop purchase was cancelled: back to the shop UI
 }
 // Keyboard on the choice screens: 1-3 / 1-4 select, Esc = skip (offer) or back (replace screen).
 export function pickKey(k) {
@@ -188,13 +193,15 @@ function applyBinding(b) {
   if (buyCb) {
     const f = buyCb; // shop purchase: charge now that the Binding is really equipped
     buyCb = null;
+    buyCancel = null;
     f();
   }
   afterPick();
 }
 // Shop purchase of Binding b: equips it (the replace screen opens if the loadout is full). cb runs only if it got equipped.
-export function offerBinding(b, cb) {
+export function offerBinding(b, cb, cancel) {
   buyCb = cb;
+  buyCancel = cancel || null;
   if (S.own.length >= MAX_BINDINGS) {
     pend = b;
     S.mode = "pick";

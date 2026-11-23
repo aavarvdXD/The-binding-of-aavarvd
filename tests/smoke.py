@@ -15,9 +15,12 @@ with sync_playwright() as p:
     pg.goto(URL);pg.wait_for_timeout(1000)
     check(pg.evaluate("getComputedStyle(document.getElementById('ov')).display")=='flex','title screen shown')
     pg.click('text=ENTER THE UNWRITTEN');pg.wait_for_timeout(300)
+    for _ in range(30):
+        if pg.evaluate("BOV.S.r.nb.some(n=>n&&n.t=='fight')"):break
+        pg.evaluate("BOV.start()");pg.wait_for_timeout(100)
     check(pg.evaluate("BOV.S.mode")=='play' and pg.evaluate("BOV.S.rs.length")==12,'run starts with 12 rooms')
     # clear a fight room -> pick screen -> click a card
-    pg.evaluate("(()=>{const S=BOV.S;const i=S.r.nb.findIndex(n=>n);S.r.open=true;S.x=120;S.y=88;if(i==0)S.y=4;else if(i==1)S.y=172;else if(i==2)S.x=4;else S.x=236})()")
+    pg.evaluate("(()=>{const S=BOV.S;const i=S.r.nb.findIndex(n=>n&&n.t=='fight');S.r.open=true;S.x=120;S.y=88;if(i==0)S.y=4;else if(i==1)S.y=172;else if(i==2)S.x=4;else S.x=236})()")
     pg.wait_for_timeout(300);check(pg.evaluate("BOV.S.r.t")=='fight','door transition into a fight room')
     pg.evaluate("BOV.S.es.forEach(e=>e.hp=0)");pg.wait_for_timeout(1200)
     check(pg.evaluate("BOV.S.mode")=='pick','Binding choice opens after clearing')
@@ -74,7 +77,7 @@ with sync_playwright() as p:
     check(pg2.evaluate("JSON.parse(localStorage.getItem('bov1')).w")==1,'persisted victory count is 1')
     pg2.evaluate("async()=>{const bd=await import('/src/bindings.js');const S=BOV.S;S.mode='play';S.own=bd.BD.map(b=>b.id).filter(i=>i!='pin'&&i!='curse')}")
     pg2.evaluate("(()=>{BOV.S.r.clr=false;BOV.S.r=BOV.S.rs.find(r=>r.t=='fight');BOV.S.es=[];BOV.S.r.open=false;BOV.S.r.clr=false})()");pg2.wait_for_timeout(1300)
-    names=sorted(pg2.eval_on_selector_all('.card b','e=>e.map(x=>x.textContent)'));check(names==['Binding of Bugs','Binding of Rebound'],'Rebound + Bugs (old Pinball Law / Bug Report) unlocked after the win: %s'%names)
+    names=sorted(pg2.eval_on_selector_all('.card b','e=>e.map(x=>x.textContent)'));check(names==[],'Rebound + Bugs are shop-only now: never offered as room rewards, even after the win: %s'%names)
     pg2.keyboard.press('Escape');pg2.wait_for_timeout(150)
     pg2.evaluate("(()=>{const S=BOV.S;S.r=S.rs[0];S.x=120;S.y=56})()");pg2.wait_for_timeout(300)
     check(pg2.evaluate("BOV.S.mode")=='stairs','stairs still work after victory')

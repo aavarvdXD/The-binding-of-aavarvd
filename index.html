@@ -57,7 +57,7 @@
           v = Date.now(),
           q = local ? "?v=" + v : "";
         if (local) {
-          var mods = "assets audio bindings bosses effects enemies game input items main player projectiles renderer rooms save shops shopview state synergies ui util".split(" "),
+          var mods = "assets audio bindings bosses effects enemies game input items main player projectiles renderer rooms save shops shopui shopview state synergies ui util".split(" "),
             map = { imports: {} };
           mods.forEach(function (m) {
             map.imports["./src/" + m + ".js"] = "./src/" + m + ".js" + q;

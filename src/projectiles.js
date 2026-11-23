@@ -1,6 +1,7 @@
 // Player shots (fire, homing, bounce, shatter, echo) and enemy shots.
 import { S } from "./state.js";
 import { R, D, isNeutral } from "./util.js";
+import { hitKeeper } from "./shops.js";
 import { sfx } from "./audio.js";
 import {
   has,
@@ -166,6 +167,14 @@ export function updateProjectiles(s, dt) {
   }
   for (const b of s.sh_) {
     if (b.dead) continue;
+    if (hitKeeper(b)) {
+      // a shot struck the bound shopkeeper (shops.js)
+      if (!b.ec) {
+        if (has("glass")) shatter(b, b.x, b.y);
+        kill(b);
+      }
+      continue;
+    }
     for (const e of s.es) {
       if (e.sp > 0 || e.dead || (e.t == "spirit" && e.st == 1)) continue;
       if (D(b.x, b.y, e.x, e.y) < e.r + b.r) {
