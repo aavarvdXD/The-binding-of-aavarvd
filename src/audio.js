@@ -6,6 +6,16 @@ bgMusic.loop = true
 bgMusic.volume = 0.35
 bgMusic.preload = "auto"
 
+const menuMusic = new Audio("./assets/audio/menu.wav")
+menuMusic.loop = true
+menuMusic.volume = 0.4
+menuMusic.preload = "auto"
+
+const shopMusic = new Audio("./assets/audio/shop.wav")
+shopMusic.loop = true
+shopMusic.volume = 0.35
+shopMusic.preload = "auto"
+
 export function playMusic() {
     if (!bgMusic.paused) return
 
@@ -16,6 +26,42 @@ export function playMusic() {
 
 export function stopMusic() {
     bgMusic.pause()
+}
+
+export function playMenuMusic() {
+    if (!menuMusic.paused) return
+
+    menuMusic.play().catch((e) => {
+        console.warn("menuMusic failed to play: ", e)
+    })
+}
+
+export function stopMenuMusic() {
+    menuMusic.pause()
+    menuMusic.currentTime = 0
+}
+
+export function playShopMusic() {
+    // Pause background music when entering shop
+    if (!bgMusic.paused) {
+        bgMusic.pause()
+    }
+    if (!shopMusic.paused) return
+
+    shopMusic.play().catch((e) => {
+        console.warn("shopMusic failed to play: ", e)
+    })
+}
+
+export function stopShopMusic() {
+    shopMusic.pause()
+    shopMusic.currentTime = 0
+    // Resume background music when leaving shop
+    if (bgMusic.paused) {
+        bgMusic.play().catch((e) => {
+            console.warn("bgMusic failed to resume: ", e)
+        })
+    }
 }
 
 export function setMusicVolume(volume) {

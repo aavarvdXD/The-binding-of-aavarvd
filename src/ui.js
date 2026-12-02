@@ -4,7 +4,7 @@ import { S } from "./state.js";
 import { $, W, H, OY, DR, BUILD } from "./util.js";
 import { A, IM } from "./assets.js";
 import { SV, save } from "./save.js";
-import { sfx, playMusic } from "./audio.js";
+import { sfx, playMusic, playMenuMusic, stopMenuMusic } from "./audio.js";
 import { BD, BM, MAX_BINDINGS, calcMaxHealth } from "./bindings.js";
 import { heal } from "./player.js";
 import { checkSynergies } from "./synergies.js";
@@ -38,6 +38,7 @@ export function initLayout() {
     const a = t.dataset.act;
     if (a === "pick") pick(+t.dataset.i);
     else if (a === "start") {
+      stopMenuMusic();
       playMusic()
       start();
     }
@@ -234,6 +235,7 @@ export function showTitle() {
     BUILD +
     "</p>";
   ov.style.display = "flex";
+  playMenuMusic();
 }
 // HUD: hearts, Binding icons (struck through while disabled), minimap, boss bar, toasts, spawn-room prompts.
 export function drawHUD(g, s) {

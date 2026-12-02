@@ -7,7 +7,7 @@ import { S } from "./state.js";
 import { IM } from "./assets.js";
 import { BM } from "./bindings.js";
 import { ITEMS } from "./items.js";
-import { sfx } from "./audio.js";
+import { sfx, playShopMusic, stopShopMusic } from "./audio.js";
 import { mx, my } from "./input.js";
 import { RI, W, H, OY } from "./util.js";
 import { tryBuy, RESCUE_COINS } from "./shops.js";
@@ -85,10 +85,12 @@ function advance() {
   else nextLine();
 }
 function close() {
+  stopShopMusic();
   S.sui = null;
   S.mode = "play";
 }
 function begin() {
+  playShopMusic();
   S.mode = "shop";
   S.sui = { st: "say", sel: 0, txt: "", lines: [], len: 0, n: 0, q: [], done: null, lx: -1, ly: -1 };
 }
