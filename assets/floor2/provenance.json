@@ -1,0 +1,78 @@
+{
+  "kunai": {
+    "source": "Ninja Adventure - Asset Pack/Items/Projectile/Kunai.png",
+    "sha256": "584ac848f5ff1998db2a28bb160482387cd3a59a5ec8a486684bf617d4e04829"
+  },
+  "katana": {
+    "source": "Ninja Adventure - Asset Pack/Items/Weapons/Katana/Sprite.png",
+    "sha256": "637ffb1555717991daee90f4bd7af72fc84ca0baaea08d480c1dc438131a5c07"
+  },
+  "caltrop": {
+    "source": "Ninja Adventure - Asset Pack/Items/Projectile/Caltrop.png",
+    "sha256": "0ef674f8323b47d28727640fa4c08ad2b73c653b0f6d771d11dba5201d66729d"
+  },
+  "mapGuide": {
+    "source": "Ninja Adventure - Asset Pack/Items/Scroll/Scroll.png",
+    "sha256": "526a293d206cf37ea2ce56890918b849a4f4070c5538fb216372de7ddc07e8d6"
+  },
+  "riftling": {
+    "source": "Ninja Adventure - Asset Pack/Actor/Monster/Spirit2/SpriteSheet.png",
+    "sha256": "3f6990200d52c1a4e9312ea66d742ec1e21c543e81c91d2ff3b2db30c9b994e4"
+  },
+  "bigChest": {
+    "source": "Ninja Adventure - Asset Pack/Items/Treasure/BigTreasureChest.png",
+    "sha256": "f6e27751ab4b40c4669d17f4ef1fb8bd61a8d2068d85bafe67beb0a0064c3d71"
+  },
+  "cartographer": {
+    "source": "Ninja Adventure - Asset Pack/Actor/Boss/TenguBlue/Idle.png",
+    "sha256": "6f800fd8786a59d7774bb6c628e44aa28eb72666c514bcf31fe7f771f47998ab"
+  },
+  "cartHit": {
+    "source": "Ninja Adventure - Asset Pack/Actor/Boss/TenguBlue/Hit.png",
+    "sha256": "b5d79dc557b3d5b134ced95370d5fcb389e9a06dabe4917766aa60dfb272d17d"
+  },
+  "cartCast": {
+    "source": "Ninja Adventure - Asset Pack/Actor/Boss/TenguBlue/Attack.png",
+    "sha256": "a5269bc36caf1c9cac19479bd116ec5316c1570dd6f871f8e5adaa32c2750a45"
+  },
+  "drift": {
+    "source": "Ninja Adventure - Asset Pack/FX/Particle/Snow.png",
+    "sha256": "0b0c8b81de3ee0902b6834551d37c0c5283a9212820f9b3de51ff3b2dd8bcf47"
+  },
+  "burst": {
+    "source": "Ninja Adventure - Asset Pack/FX/Elemental/RockSpike/SpriteSheet.png",
+    "sha256": "1aff9fbdb48bb00612b3f4379f00e70db0e3a24dbf936cd2b75af82de6d374db"
+  },
+  "blade": {
+    "source": "Ninja Adventure - Asset Pack/Actor/CharacterAnimated/Weapon/Katana.png",
+    "sha256": "2364fdcef781ae4422c44c79af6d4661f86d9e835c834ded9ea1ace3b7ee0d4b"
+  },
+  "attack": {
+    "source": "Ninja Adventure - Asset Pack/Actor/CharacterAnimated/NinjaGreen/Separate/Attack.png",
+    "sha256": "f4a1d75b7bfdb8a1f038d65d1a0b07ee7d38e1f97c9edf827341c0a94b6898b9"
+  },
+  "sword": {
+    "source": "Ninja Adventure - Asset Pack/Audio/Sounds/Whoosh & Slash/Sword2.wav",
+    "sha256": "779c2e934b7dd714ff068fd5c371e6848d4a1d940c6936ed42368a13df352daf"
+  },
+  "gem": {
+    "source": "Ninja Adventure - Asset Pack/Items/Resource/GemPurple.png",
+    "sha256": "38e65207fb7fd6ccdd57de2ea110b18ba444879016b58575b6d3a2597a88d471"
+  },
+  "i21": {
+    "source": "Ninja Adventure - Asset Pack/Items/Scroll/ScrollRock.png",
+    "sha256": "e3c9906413ad808899569ea777fca6b3c10502dbc64bd27aa78aa04509cfeb57"
+  },
+  "i22": {
+    "source": "Ninja Adventure - Asset Pack/Items/Scroll/ScrollFire.png",
+    "sha256": "25a22a392161708306cfed42d559f561faf7c6ae204534804c7ac75d59cd1572"
+  },
+  "i23": {
+    "source": "Ninja Adventure - Asset Pack/Items/Scroll/ScrollPlant.png",
+    "sha256": "c87dabcb759ec5dd7c7977bfe6e8e5c04108c4e2fabed8a6cb453cc8d1fa046d"
+  },
+  "i24": {
+    "source": "Ninja Adventure - Asset Pack/Items/Scroll/ScrollIce.png",
+    "sha256": "543fb33afe78ef09400922d579c1aa065cfb537df1d26400f2416cd079befd43"
+  }
+}
