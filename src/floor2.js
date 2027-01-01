@@ -84,7 +84,7 @@ export function enterSpecial(r) {
   if (r.t === "treasure" || r.t === "trueTreasure") {
     r.open = !r.active;
     if (r.active) awaken(r);
-    else if (!r.clr) toast(r.t === "treasure" ? "CHOOSE ONE CHEST" : "TRUE TREASURE");
+    else if (!r.clr && r.t === "treasure") toast("CHOOSE ONE CHEST");
     return true;
   }
   if (!r.clr && r.distortion) {
@@ -103,7 +103,7 @@ function awaken(r) {
   r.active = true;
   r.open = false;
   sfx(130, 0.4, "sawtooth", 0.05, -70);
-  toast(big ? "THE TRUE MIMIC" : "THE CHEST BITES BACK");
+  if (!big) toast("THE CHEST BITES BACK");
 }
 
 // Resolve the choice before opening a Binding overlay, including on a full loadout.

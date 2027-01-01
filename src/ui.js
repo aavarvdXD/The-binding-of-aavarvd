@@ -15,8 +15,10 @@ import { pauseAction, confirmRestart } from "./pause.js";
 import { floorHud } from "./floor2view.js";
 import { drawShopHint } from "./shopview.js";
 const ov = $("ov");
+let menuScreenActive = false;
 export function hideOverlay() {
   ov.style.display = "none";
+  menuScreenActive = false;
 }
 // Enter = press the first button of the open overlay (title / death / stairs), so menus work without a mouse.
 export function activatePrimary() {
@@ -35,6 +37,13 @@ export function initLayout() {
   }
   addEventListener("resize", fit);
   fit();
+  // Browsers may reject title music on page load. Retry on any real input
+  // while a menu is visible, so starting the track is not tied to a button.
+  const resumeMenuMusic = () => {
+    if (menuScreenActive) playMenuMusic();
+  };
+  addEventListener("pointerdown", resumeMenuMusic);
+  addEventListener("keydown", resumeMenuMusic);
   ov.addEventListener("click", (e) => {
     const t = e.target.closest("[data-act]");
     if (!t) return;
@@ -245,6 +254,8 @@ export function stay() {
   S.mode = "play";
 }
 export function showDifficulty() {
+  menuScreenActive = true;
+  playMenuMusic();
   ov.innerHTML = '<h1>DIFFICULTY</h1>' +
     '<div class="row">' + Object.entries(DIFFICULTIES).map(([id, rule]) =>
       '<button data-act="difficulty" data-level="' + id + '">' + rule.label.toUpperCase() + '</button>'
@@ -256,6 +267,8 @@ export function showDifficulty() {
   ov.querySelector('[data-level="normal"]').focus();
 }
 export function showTitle() {
+  menuScreenActive = true;
+  playMenuMusic();
   ov.innerHTML =
     '<h1>THE BINDING<br>BELOW</h1><p>You are trapped in the Unwritten, a world built from broken rules.<br>Collect Bindings. Combine them. Break the game.</p><p>WASD move &middot; Arrow keys aim + fire &middot; Space fires<br>(Mouse aim + click also work)</p><div class="row"><button data-act="start">ENTER THE UNWRITTEN [ENTER]</button><button data-act="pause-load">LOAD SAVE</button></div><p>' +
     (SV.w ? "Boss defeated x" + SV.w + " &middot; " : "") +
@@ -265,7 +278,6 @@ export function showTitle() {
     BUILD +
     "</p>";
   ov.style.display = "flex";
-  playMenuMusic();
 }
 // HUD: hearts, Binding icons (struck through while disabled), minimap, boss bar, toasts, spawn-room prompts.
 export function drawHUD(g, s) {

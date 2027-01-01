@@ -8,7 +8,7 @@ import { markFault } from "./distortions.js";
 import { part } from "./effects.js";
 import { tryDodge } from "./bindings.js";
 
-export const HP = { riftling: 7, trueMimic: 240, cartographer: 330 };
+export const HP = { riftling: 7, trueMimic: 180, cartographer: 247.5 };
 const PHASES = [
   { warn: 0.72, speed: 232, charges: 1, chain: 0.54, rest: 0.63, stalk: 0.27, shots: 5 },
   { warn: 0.60, speed: 258, charges: 2, chain: 0.48, rest: 0.53, stalk: 0.22, shots: 5 },
